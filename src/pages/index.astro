@@ -1,26 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HiggsfieldHeroStage from '../components/HiggsfieldHeroStage.jsx';
+import HiggsfieldHeroStage from '../components/HiggsfieldHeroStage.astro';
 import ParallaxMotionReel from '../components/ParallaxMotionReel.jsx';
 import MotionVaultGallery from '../components/MotionVaultGallery.jsx';
 import CityServiceCard from '../components/CityServiceCard.astro';
 import AEOFAQ from '../components/AEOFAQ.astro';
 import InteractiveQuoteCalculator from '../components/InteractiveQuoteCalculator.jsx';
-import { HOME_CITY_HUBS } from '../config/verifiedMedia.js';
+import { HOME_CITY_HUBS, HOME_HERO_SLIDES } from '../config/verifiedMedia.js';
+
+const heroSlides = HOME_HERO_SLIDES.map((s) => ({
+  cleanBase: s.cleanBase,
+  src: s.src,
+  srcMobile: `/assets/images/optimized/${s.cleanBase}_760w.webp`,
+  seoAlt: s.seoAlt,
+  width: s.width,
+  height: s.height,
+  focalPoint: s.focalPoint,
+  title: s.title,
+  caption: s.caption,
+  serviceLink: s.serviceLink,
+}));
 ---
 
 <Layout
-  title="Virginia Beach & Hampton Roads 24/7 Electrician | 200A Panels & EV Chargers | Scott's Electric"
+  title="Scott's Electric | 24/7 Virginia Beach Master Electrician"
   description="Licensed Virginia Master Electrician serving Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth & Suffolk. 24/7 emergency repair, 200A/400A panel upgrades, EV chargers, pool wiring, 3-phase commercial & standby generators. Call (757) 536-0478."
 >
   <!-- 1. Coastal Virginia Beach Motion Hero (5 Unique Photos) -->
-  <HiggsfieldHeroStage client:load />
+  <HiggsfieldHeroStage slides={heroSlides} />
 
   <!-- 2. Pinned Stacked Electrical Services (12 Unique Media) + Pinned Horizontal Gallery (10 Unique Photos) -->
-  <ParallaxMotionReel client:load />
+  <ParallaxMotionReel client:visible />
 
   <!-- 3. 7-City Hampton Roads Coverage Grid (7 Unique Photos — 1 Per City) -->
-  <section class="py-20 lg:py-28 coastal-sand-surface relative">
+  <section class="py-20 lg:py-28 coastal-sand-surface relative cv-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div data-reveal-block class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
         <div class="max-w-3xl">
@@ -78,6 +91,8 @@ import { HOME_CITY_HUBS } from '../config/verifiedMedia.js';
             description={city.description}
             photoSrc={city.photo.src}
             photoAlt={city.photo.seoAlt}
+            photoWidth={city.photo.width}
+            photoHeight={city.photo.height}
             photoFx={city.photo.focalPoint.x}
             photoFy={city.photo.focalPoint.y}
           />
@@ -124,12 +139,14 @@ import { HOME_CITY_HUBS } from '../config/verifiedMedia.js';
   <MotionVaultGallery client:visible />
 
   <!-- 5. Project Estimator & Panel Load Calculator -->
-  <section id="instant-calculator" class="py-20 lg:py-24 coastal-ocean-surface border-t border-white/10">
+  <section id="instant-calculator" class="py-20 lg:py-24 coastal-ocean-surface border-t border-white/10 cv-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <InteractiveQuoteCalculator client:visible />
     </div>
   </section>
 
   <!-- 6. Common Questions -->
-  <AEOFAQ />
+  <div class="cv-auto">
+    <AEOFAQ />
+  </div>
 </Layout>

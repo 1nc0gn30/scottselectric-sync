@@ -7,6 +7,8 @@ interface Props {
   zipSample?: string;
   photoSrc?: string;
   photoAlt?: string;
+  photoWidth?: number;
+  photoHeight?: number;
   photoFx?: number;
   photoFy?: number;
 }
@@ -18,6 +20,8 @@ const {
   corridor = "24/7 Local Service",
   photoSrc,
   photoAlt,
+  photoWidth,
+  photoHeight,
   photoFx = 50,
   photoFy = 50,
 } = Astro.props;
@@ -35,6 +39,8 @@ const {
           data-parallax-img
           src={photoSrc}
           alt={photoAlt || `Licensed Master Electrician serving ${cityName}, Virginia`}
+          width={photoWidth}
+          height={photoHeight}
           loading="lazy"
           decoding="async"
           style={`object-position: ${photoFx}% ${photoFy}%;`}

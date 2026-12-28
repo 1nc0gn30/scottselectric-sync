@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SchemaMarkup from '../components/SchemaMarkup.astro';
-import LeadPopup from '../components/LeadPopup.jsx';
+import LeadPopup from '../components/LeadPopup.astro';
 import CoastalIntroDirector from '../components/CoastalIntroDirector.jsx';
 import CoastalScrollEngine from '../components/CoastalScrollEngine.jsx';
 import { siteConfig } from '../config/site.js';
@@ -63,21 +63,21 @@ const geoPlacename = cityName === "Hampton Roads" ? "Virginia Beach" : cityName;
   <meta name="keywords" content={keywords} />
   <meta name="author" content="Scott's Electric LLC" />
 
-  <!-- Preconnect & Non-Blocking Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Self-Hosted Preloaded Critical Brand Fonts (Zero External Round-Trip, Zero CLS) -->
   <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    media="print"
-    onload="this.media='all'"
+    rel="preload"
+    href="/fonts/plus-jakarta-sans-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
   />
-  <noscript>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    />
-  </noscript>
+  <link
+    rel="preload"
+    href="/fonts/instrument-serif-italic-latin.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
 
   <!-- Canonical & Search/AI Bot Directives -->
   <link rel="canonical" href={canonicalUrl} />
@@ -209,7 +209,7 @@ const geoPlacename = cityName === "Hampton Roads" ? "Virginia Beach" : cityName;
   <CoastalScrollEngine client:media="(min-width: 1024px)" />
 
   <!-- Immediate Residential-to-Upgrade Dispatch Funnel Modal -->
-  <LeadPopup client:idle />
+  <LeadPopup />
 
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-to-content">

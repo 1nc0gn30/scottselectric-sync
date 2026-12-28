@@ -50,7 +50,7 @@ export default function MotionVaultGallery() {
   const activePhoto = lightboxIdx !== null ? filteredPhotos[lightboxIdx] : null;
 
   return (
-    <section id="verified-photo-vault" className="py-20 lg:py-28 coastal-dune-surface border-t border-coastal-navy/10">
+    <section id="verified-photo-vault" className="py-20 lg:py-28 coastal-dune-surface border-t border-coastal-navy/10 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Clean Human Header + Kinetic Stroke Heading */}
         <div data-reveal-block className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -140,6 +140,8 @@ export default function MotionVaultGallery() {
                   <img
                     src={photo.src}
                     alt={photo.seoAlt}
+                    width={photo.width}
+                    height={photo.height}
                     loading="lazy"
                     decoding="async"
                     style={{

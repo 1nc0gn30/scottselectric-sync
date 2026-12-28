@@ -1,114 +1,127 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import ScrollTriggerPkg from 'gsap/ScrollTrigger';
+import React, { useEffect, useRef, useState } from 'react';
 import { PhoneCall, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { HOME_STACKED_SERVICES, HOME_HORIZONTAL_REEL } from '../config/verifiedMedia.js';
-
-const ScrollTrigger = ScrollTriggerPkg?.ScrollTrigger || ScrollTriggerPkg;
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function ParallaxMotionReel() {
   const stackSectionRef = useRef(null);
   const stackCardRefs = useRef([]);
   const horizSectionRef = useRef(null);
   const horizTrackRef = useRef(null);
+  const videoWrapRef = useRef(null);
+  const videoElRef = useRef(null);
+  const [videoVisible, setVideoVisible] = useState(false);
+
+  // Lazy-activate Card 6 crawlspace video only when scrolled near viewport
+  useEffect(() => {
+    const el = videoWrapRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVideoVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '260px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (videoVisible && videoElRef.current) {
+      videoElRef.current.play().catch(() => {});
+    }
+  }, [videoVisible]);
+
+  // Desktop (>= 1024px) dynamically loads GSAP + ScrollTrigger; mobile stays zero-GSAP
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return undefined;
+    if (prefersReduced || window.innerWidth < 1024) return undefined;
 
-    const mm = gsap.matchMedia();
+    let cancelled = false;
+    let mm = null;
 
-    // Desktop (>= 1024px): Pinned Stacked-Card Depth Scale + Pinned Horizontal Gallery
-    mm.add('(min-width: 1024px)', () => {
-      const cards = stackCardRefs.current.filter(Boolean);
-      cards.forEach((card, i) => {
-        if (i < cards.length - 1) {
-          const nextCard = cards[i + 1];
-          gsap.to(card, {
-            scale: 0.94,
-            y: -14,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 78%',
-              end: 'top 18%',
-              scrub: true,
-            },
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
+      .then(([gsapMod, stMod]) => {
+        if (cancelled) return;
+        const gsap = gsapMod.default || gsapMod;
+        const ScrollTrigger = stMod.ScrollTrigger || stMod.default?.ScrollTrigger || stMod.default;
+        gsap.registerPlugin(ScrollTrigger);
+
+        mm = gsap.matchMedia();
+
+        // Desktop (>= 1024px): Pinned Stacked-Card Depth Scale + Pinned Horizontal Gallery
+        mm.add('(min-width: 1024px)', () => {
+          const cards = stackCardRefs.current.filter(Boolean);
+          cards.forEach((card, i) => {
+            if (i < cards.length - 1) {
+              const nextCard = cards[i + 1];
+              gsap.to(card, {
+                scale: 0.94,
+                y: -14,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: nextCard,
+                  start: 'top 78%',
+                  end: 'top 18%',
+                  scrub: true,
+                },
+              });
+            }
           });
-        }
-      });
 
-      if (horizSectionRef.current && horizTrackRef.current) {
-        const track = horizTrackRef.current;
-        const getScrollDistance = () => -(track.scrollWidth - window.innerWidth + 64);
+          if (horizSectionRef.current && horizTrackRef.current) {
+            const track = horizTrackRef.current;
+            const getScrollDistance = () => -(track.scrollWidth - window.innerWidth + 64);
 
-        const horizTween = gsap.to(track, {
-          x: getScrollDistance,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: horizSectionRef.current,
-            start: 'top top',
-            end: () => `+=${Math.max(1400, track.scrollWidth - window.innerWidth)}`,
-            pin: true,
-            anticipatePin: 1,
-            scrub: 0.85,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        const innerImgs = track.querySelectorAll('[data-horiz-img]');
-        innerImgs.forEach((img) => {
-          gsap.fromTo(
-            img,
-            { xPercent: -8, scale: 1.14 },
-            {
-              xPercent: 8,
-              scale: 1.14,
+            const horizTween = gsap.to(track, {
+              x: getScrollDistance,
               ease: 'none',
               scrollTrigger: {
                 trigger: horizSectionRef.current,
                 start: 'top top',
                 end: () => `+=${Math.max(1400, track.scrollWidth - window.innerWidth)}`,
+                pin: true,
+                anticipatePin: 1,
                 scrub: 0.85,
+                invalidateOnRefresh: true,
               },
-            }
-          );
-        });
+            });
 
-        return () => {
-          horizTween.kill();
-        };
-      }
-      return undefined;
-    });
+            const innerImgs = track.querySelectorAll('[data-horiz-img]');
+            innerImgs.forEach((img) => {
+              gsap.fromTo(
+                img,
+                { xPercent: -8, scale: 1.14 },
+                {
+                  xPercent: 8,
+                  scale: 1.14,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: horizSectionRef.current,
+                    start: 'top top',
+                    end: () => `+=${Math.max(1400, track.scrollWidth - window.innerWidth)}`,
+                    scrub: 0.85,
+                  },
+                }
+              );
+            });
 
-    // Mobile & Tablet (< 1024px): Smooth Vertical Cards
-    mm.add('(max-width: 1023px)', () => {
-      const mobileCards = gsap.utils.toArray('[data-mobile-reel-card]');
-      mobileCards.forEach((card) => {
-        gsap.fromTo(
-          card,
-          { y: 32, opacity: 0.4 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 94%',
-              end: 'top 68%',
-              scrub: 0.4,
-            },
+            return () => {
+              horizTween.kill();
+            };
           }
-        );
-      });
-    });
+          return undefined;
+        });
+      })
+      .catch(() => {});
 
-    return () => mm.revert();
+    return () => {
+      cancelled = true;
+      if (mm) mm.revert();
+    };
   }, []);
 
   return (
@@ -119,7 +132,7 @@ export default function ParallaxMotionReel() {
       <section
         id="field-motion-reel"
         ref={stackSectionRef}
-        className="coastal-dune-surface py-20 lg:py-28 relative"
+        className="coastal-dune-surface py-20 lg:py-28 relative cv-auto-mobile"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header With Scroll-Scrubbed Kinetic Stroke Heading */}
@@ -259,7 +272,10 @@ export default function ParallaxMotionReel() {
                           data-parallax-img
                           src={scope.mainPhoto.src}
                           alt={scope.mainPhoto.seoAlt}
+                          width={scope.mainPhoto.width}
+                          height={scope.mainPhoto.height}
                           loading="lazy"
+                          decoding="async"
                           style={{
                             objectPosition: `${scope.mainPhoto.focalPoint.x}% ${scope.mainPhoto.focalPoint.y}%`,
                           }}
@@ -273,19 +289,37 @@ export default function ParallaxMotionReel() {
                         </div>
                       </div>
 
-                      <div className="col-span-5 relative rounded-2xl overflow-hidden bg-coastal-navy min-h-[260px] sm:min-h-[340px]">
+                      <div
+                        ref={scope.videoSrc ? videoWrapRef : undefined}
+                        className="col-span-5 relative rounded-2xl overflow-hidden bg-coastal-navy min-h-[260px] sm:min-h-[340px]"
+                      >
                         {scope.videoSrc ? (
                           <>
-                            <video
-                              src={scope.videoSrc}
-                              poster={scope.videoPosterPhoto.src}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              preload="metadata"
-                              className="w-full h-full object-cover"
-                            />
+                            {videoVisible ? (
+                              <video
+                                ref={videoElRef}
+                                src={scope.videoSrc}
+                                poster={scope.videoPosterPhoto.src}
+                                muted
+                                loop
+                                playsInline
+                                preload="none"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <img
+                                src={scope.videoPosterPhoto.src}
+                                alt={scope.videoPosterPhoto.seoAlt}
+                                width={scope.videoPosterPhoto.width}
+                                height={scope.videoPosterPhoto.height}
+                                loading="lazy"
+                                decoding="async"
+                                style={{
+                                  objectPosition: `${scope.videoPosterPhoto.focalPoint.x}% ${scope.videoPosterPhoto.focalPoint.y}%`,
+                                }}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
                             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-coastal-navy/80 via-transparent to-transparent" />
                             <div className="absolute bottom-3 left-3 right-3">
                               <span className="text-xs font-bold text-white line-clamp-2">
@@ -299,7 +333,10 @@ export default function ParallaxMotionReel() {
                               data-parallax-img
                               src={scope.accentPhoto.src}
                               alt={scope.accentPhoto.seoAlt}
+                              width={scope.accentPhoto.width}
+                              height={scope.accentPhoto.height}
                               loading="lazy"
+                              decoding="async"
                               style={{
                                 objectPosition: `${scope.accentPhoto.focalPoint.x}% ${scope.accentPhoto.focalPoint.y}%`,
                               }}
@@ -328,7 +365,7 @@ export default function ParallaxMotionReel() {
          ===================================================================== */}
       <section
         ref={horizSectionRef}
-        className="coastal-ocean-surface relative overflow-hidden py-16 lg:pt-24 lg:pb-10 lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
+        className="coastal-ocean-surface relative overflow-hidden py-16 lg:pt-24 lg:pb-10 lg:min-h-screen lg:flex lg:flex-col lg:justify-center cv-auto-mobile"
       >
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-7 lg:mb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -388,7 +425,10 @@ export default function ParallaxMotionReel() {
                   data-horiz-img
                   src={photo.src}
                   alt={photo.seoAlt}
+                  width={photo.width}
+                  height={photo.height}
                   loading="lazy"
+                  decoding="async"
                   style={{
                     objectPosition: `${photo.focalPoint.x}% ${photo.focalPoint.y}%`,
                   }}

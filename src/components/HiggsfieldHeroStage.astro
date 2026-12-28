@@ -1,0 +1,544 @@
+---
+interface HeroSlide {
+  cleanBase: string;
+  src: string;
+  srcMobile: string;
+  seoAlt: string;
+  width: number;
+  height: number;
+  focalPoint: { x: number; y: number };
+  title: string;
+  caption: string;
+  serviceLink: string;
+}
+
+interface Props {
+  slides: HeroSlide[];
+}
+
+const { slides = [] } = Astro.props;
+const firstSlide = slides[0];
+---
+
+<section
+  id="coastal-hero-stage"
+  class="relative coastal-sand-surface pt-7 pb-20 sm:pt-11 lg:pt-14 lg:pb-28 overflow-hidden border-b border-coastal-navy/10"
+>
+  <!-- Subtle Outlined Architectural Ghost Watermark ("757") -->
+  <div
+    data-hero-ghost
+    aria-hidden="true"
+    style="-webkit-text-stroke: 1.25px rgba(15, 118, 110, 0.085); color: transparent;"
+    class="pointer-events-none select-none hidden lg:block absolute -bottom-10 left-8 font-heading font-extrabold text-[15rem] xl:text-[18rem] leading-none tracking-tighter"
+  >
+    757
+  </div>
+
+  <!-- Subtle Coastal Bathymetric Contour Lines -->
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 1440 820"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+    class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.06]"
+  >
+    <path
+      d="M-120 190C180 95 430 285 760 175C1090 65 1290 215 1560 130"
+      stroke="#0F766E"
+      stroke-width="1.4"
+    />
+    <path
+      d="M-120 350C210 255 470 445 810 335C1150 225 1310 375 1560 290"
+      stroke="#0A1929"
+      stroke-width="1.1"
+    />
+    <path
+      d="M-120 530C260 435 560 605 900 495C1240 385 1380 525 1560 450"
+      stroke="#B45309"
+      stroke-width="1.1"
+    />
+  </svg>
+
+  <!-- Sunlit Warmth & Atlantic Breeze Radial Glows (Pure Radial Gradients — Zero Blur Filter Cost) -->
+  <div
+    aria-hidden="true"
+    style="background: radial-gradient(circle, rgba(20, 184, 166, 0.09) 0%, transparent 68%);"
+    class="pointer-events-none absolute -top-32 right-0 w-[600px] h-[600px] rounded-full"
+  ></div>
+  <div
+    aria-hidden="true"
+    style="background: radial-gradient(circle, rgba(245, 158, 11, 0.11) 0%, transparent 68%);"
+    class="pointer-events-none absolute top-28 -left-24 w-[460px] h-[460px] rounded-full"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- LEFT COLUMN: Kinetic Stroke Typography & Effortless Human Copy -->
+      <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-left">
+        <!-- 1. Clean Understated Location & Availability Pill -->
+        <div
+          data-hero-stagger
+          class="inline-flex items-center gap-2.5 bg-white/95 border border-coastal-navy/12 px-4 py-1.5 rounded-full shadow-sm"
+        >
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+          </span>
+          <span class="text-xs sm:text-[13px] font-semibold text-coastal-navy">
+            Virginia Beach &amp; All 7 Cities • Open 24/7
+          </span>
+        </div>
+
+        <!-- 2. Next-Level Kinetic Display Headline + GPU-Composited SVG Pen Flourish -->
+        <div data-hero-stagger>
+          <h1 class="font-heading text-[2.3rem] sm:text-[3.1rem] xl:text-[3.65rem] font-extrabold text-coastal-navy leading-[1.06] tracking-[-0.032em]">
+            24/7 Emergency Electrician,{' '}
+            <span class="relative inline-block whitespace-nowrap sm:whitespace-normal">
+              <span class="kinetic-stroke-teal kinetic-stroke-hero text-[1.15em]">
+                200A Panel Upgrades
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 320 16"
+                fill="none"
+                preserveAspectRatio="none"
+                class="pointer-events-none absolute -bottom-1.5 left-0 w-full h-3 sm:h-3.5 overflow-visible pen-underline-svg"
+              >
+                <path
+                  d="M3 11.5C78 3.5 198 2.5 317 9.5"
+                  stroke="#D97706"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M28 14.5C118 9.5 224 8.5 296 12.5"
+                  stroke="#0D9488"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-opacity="0.65"
+                />
+              </svg>
+            </span>{' '}
+            &amp; EV Chargers Across{' '}
+            <span class="kinetic-stroke-teal kinetic-stroke-hero text-[1.14em]">
+              Hampton Roads.
+            </span>
+          </h1>
+        </div>
+
+        <!-- 3. Clear, Confident Human Lead Paragraph -->
+        <p
+          data-hero-stagger
+          class="text-base sm:text-lg text-coastal-slate leading-[1.68] max-w-[56ch] speakable"
+        >
+          From everyday outlet repairs, ceiling fans, and tripping breakers to same-day 200A panel upgrades, EV chargers, pool wiring, and standby generators—licensed Master Electricians serving{' '}
+          <strong class="text-coastal-navy font-bold">
+            Virginia Beach, Norfolk, Chesapeake, Newport News, Hampton, Portsmouth &amp; Suffolk
+          </strong>
+          .
+        </p>
+
+        <!-- 4. Clean, Matched-Height Dual Action Buttons -->
+        <div
+          data-hero-stagger
+          class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
+        >
+          <a
+            href="tel:7575360478"
+            class="cta-phone-beam group inline-flex items-center justify-center gap-3 bg-coastal-navy hover:bg-[#0E2238] text-white font-extrabold text-base sm:text-[17px] px-7 py-4 min-h-[58px] rounded-2xl shadow-[0_20px_44px_-12px_rgba(10,25,41,0.42)] transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            <span class="w-8 h-8 rounded-xl bg-amber-400 text-coastal-navy flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span class="whitespace-nowrap">Call (757) 536-0478</span>
+          </a>
+
+          <a
+            href="#instant-calculator"
+            class="inline-flex items-center justify-center gap-2 border border-coastal-navy/18 hover:border-teal-700 bg-white/95 hover:bg-white text-coastal-navy font-bold text-sm sm:text-base px-6 py-4 min-h-[58px] rounded-2xl shadow-[0_12px_28px_-12px_rgba(10,25,41,0.14)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+          >
+            <span>Estimate Your Project</span>
+            <span aria-hidden="true" class="text-teal-700">↓</span>
+          </a>
+        </div>
+
+        <!-- 5. Clean Architectural Trust Ledger -->
+        <div
+          data-hero-stagger
+          class="rounded-2xl bg-white/95 border border-coastal-navy/10 shadow-[0_16px_38px_-18px_rgba(10,25,41,0.15)] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-coastal-navy/10 overflow-hidden"
+        >
+          <div class="p-3.5 sm:p-4 flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <div>
+              <div class="font-heading text-xs sm:text-[13px] font-extrabold text-coastal-navy">
+                VA Class A
+              </div>
+              <div class="text-[11px] text-coastal-slate">Master Licensed</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 sm:p-4 flex items-start gap-2.5 border-l border-coastal-navy/10 sm:border-l-0">
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+            </svg>
+            <div>
+              <div class="font-heading text-xs sm:text-[13px] font-extrabold text-coastal-navy">
+                30–45 Min Avg
+              </div>
+              <div class="text-[11px] text-coastal-slate">24/7 Emergencies</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 sm:p-4 flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <div>
+              <div class="font-heading text-xs sm:text-[13px] font-extrabold text-coastal-navy">
+                Same-Day Power
+              </div>
+              <div class="text-[11px] text-coastal-slate">Permits &amp; Dominion</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 sm:p-4 flex items-start gap-2.5 border-l border-coastal-navy/10 sm:border-l-0">
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+            <div>
+              <div class="font-heading text-xs sm:text-[13px] font-extrabold text-coastal-navy">
+                All 7 Cities
+              </div>
+              <div class="text-[11px] text-coastal-slate">Virginia Beach &amp; 757</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Pure Uncluttered Editorial Photo Frame -->
+      {firstSlide && (
+        <div class="lg:col-span-5">
+          <div
+            data-hero-portal
+            style="perspective: 1400px;"
+            class="relative mx-auto max-w-md lg:max-w-none will-change-transform"
+          >
+            <div
+              aria-hidden="true"
+              style="background: radial-gradient(ellipse at 25% 20%, rgba(20, 184, 166, 0.12), transparent 58%), radial-gradient(ellipse at 80% 85%, rgba(245, 158, 11, 0.16), transparent 60%);"
+              class="pointer-events-none absolute -inset-4 rounded-[2.6rem]"
+            ></div>
+
+            <div
+              data-hero-tilt
+              style="transform: rotateX(0deg) rotateY(0deg); transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);"
+              class="relative hero-bezel-shell rounded-[2.2rem] p-2.5 sm:p-3 overflow-hidden"
+            >
+              <!-- Clean Cross-Dissolving Jobsite Photography -->
+              <div
+                data-hero-slides-stage
+                class="relative aspect-[4/4.5] rounded-[1.7rem] overflow-hidden bg-coastal-navy"
+              >
+                <img
+                  data-slide-idx="0"
+                  src={firstSlide.srcMobile}
+                  srcset={`${firstSlide.srcMobile} 760w, ${firstSlide.src} ${firstSlide.width}w`}
+                  sizes="(max-width: 1023px) 92vw, 42vw"
+                  alt={firstSlide.seoAlt}
+                  width={firstSlide.width}
+                  height={firstSlide.height}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  style={`object-position: ${firstSlide.focalPoint.x}% ${firstSlide.focalPoint.y}%;`}
+                  class="absolute inset-0 w-full h-full object-cover brightness-[1.05] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-100 scale-[1.02] z-10"
+                />
+
+                <!-- Soft Pointer Specular Sheen & Subtle Bottom Gradient -->
+                <div
+                  data-hero-sheen
+                  aria-hidden="true"
+                  style="background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.14), transparent 55%);"
+                  class="pointer-events-none absolute inset-0 z-20"
+                ></div>
+                <div class="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#06111D]/92 via-[#06111D]/15 to-transparent"></div>
+
+                <!-- Minimal Prev / Next Controls in Top-Right Corner -->
+                <div class="absolute top-3.5 right-3.5 z-30 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-hero-prev
+                    aria-label="Previous project photo"
+                    class="w-8 h-8 rounded-full bg-coastal-navy/70 hover:bg-coastal-navy/90 border border-white/25 text-white flex items-center justify-center transition-colors"
+                  >
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-next
+                    aria-label="Next project photo"
+                    class="w-8 h-8 rounded-full bg-coastal-navy/70 hover:bg-coastal-navy/90 border border-white/25 text-white flex items-center justify-center transition-colors"
+                  >
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Clean Editorial Caption Card -->
+                <div class="absolute bottom-3.5 inset-x-3.5 z-30 p-4 rounded-2xl bg-[#081523]/92 border border-white/15 text-left">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <h2 data-hero-title class="font-heading text-base sm:text-[17px] font-bold text-white leading-snug truncate">
+                        {firstSlide.title}
+                      </h2>
+                      <p data-hero-caption class="text-xs text-slate-300 mt-0.5 line-clamp-1">
+                        {firstSlide.caption}
+                      </p>
+                    </div>
+                    <a
+                      data-hero-link
+                      href={firstSlide.serviceLink}
+                      aria-label={`Explore ${firstSlide.title}`}
+                      class="shrink-0 w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-300 text-coastal-navy flex items-center justify-center transition-colors"
+                    >
+                      <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Minimal 5-Line Progress Indicator -->
+              <div class="grid grid-cols-5 gap-2 px-3 pt-3 pb-1">
+                {slides.map((slide, idx) => (
+                  <button
+                    type="button"
+                    data-hero-dot={idx}
+                    aria-label={`Show project: ${slide.title}`}
+                    class="py-1 focus:outline-none"
+                  >
+                    <div class="h-1 w-full rounded-full bg-coastal-navy/12 overflow-hidden">
+                      <div
+                        data-hero-bar={idx}
+                        class={
+                          idx === 0
+                            ? 'h-full w-full rounded-full bg-teal-700 animate-hero-progress'
+                            : 'h-full w-0 rounded-full'
+                        }
+                      ></div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <!-- Gentle Coastal Horizon Wave Transition Divider -->
+  <div class="pointer-events-none absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
+    <svg
+      viewBox="0 0 1440 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="w-[103%] h-7 sm:h-10 animate-tide"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 28C240 54 480 2 720 24C960 46 1200 6 1440 26V56H0V28Z"
+        fill="#EFEAE0"
+      />
+    </svg>
+  </div>
+
+  <script type="application/json" id="hero-slides-data" set:html={JSON.stringify(slides)}></script>
+</section>
+
+<script>
+  (() => {
+    const section = document.getElementById('coastal-hero-stage');
+    const dataEl = document.getElementById('hero-slides-data');
+    if (!section || !dataEl) return;
+
+    let slides = [];
+    try {
+      slides = JSON.parse(dataEl.textContent || '[]');
+    } catch (_) {
+      return;
+    }
+    if (slides.length <= 1) return;
+
+    const stage = section.querySelector('[data-hero-slides-stage]');
+    const portal = section.querySelector('[data-hero-portal]');
+    const tiltEl = section.querySelector('[data-hero-tilt]');
+    const sheenEl = section.querySelector('[data-hero-sheen]');
+    const ghostEl = section.querySelector('[data-hero-ghost]');
+    const titleEl = section.querySelector('[data-hero-title]');
+    const captionEl = section.querySelector('[data-hero-caption]');
+    const linkEl = section.querySelector('[data-hero-link]');
+    const prevBtn = section.querySelector('[data-hero-prev]');
+    const nextBtn = section.querySelector('[data-hero-next]');
+    const dots = Array.from(section.querySelectorAll('[data-hero-dot]'));
+    const bars = Array.from(section.querySelectorAll('[data-hero-bar]'));
+
+    const DURATION = 5600;
+    let activeIdx = 0;
+    let isPaused = false;
+    let preloadTimer = null;
+    let advanceTimer = null;
+    const imgCache = new Map();
+    const firstImg = stage?.querySelector('img[data-slide-idx="0"]');
+    if (firstImg) imgCache.set(0, firstImg);
+
+    const ensureImg = (idx) => {
+      if (!stage || imgCache.has(idx)) return imgCache.get(idx);
+      const slide = slides[idx];
+      if (!slide) return null;
+      const img = document.createElement('img');
+      img.dataset.slideIdx = String(idx);
+      img.src = slide.srcMobile || slide.src;
+      if (slide.srcMobile) {
+        img.srcset = `${slide.srcMobile} 760w, ${slide.src} ${slide.width || 1440}w`;
+        img.sizes = '(max-width: 1023px) 92vw, 42vw';
+      }
+      img.alt = slide.seoAlt;
+      img.width = slide.width;
+      img.height = slide.height;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.style.objectPosition = `${slide.focalPoint.x}% ${slide.focalPoint.y}%`;
+      img.className =
+        'absolute inset-0 w-full h-full object-cover brightness-[1.05] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0 scale-[1.07] z-0 pointer-events-none';
+      stage.insertBefore(img, sheenEl || stage.firstChild);
+      imgCache.set(idx, img);
+      return img;
+    };
+
+    const syncBars = () => {
+      bars.forEach((bar, i) => {
+        bar.className = 'h-full rounded-full';
+        if (i === activeIdx) {
+          void bar.offsetWidth;
+          bar.className = `h-full w-full rounded-full bg-teal-700 animate-hero-progress ${
+            isPaused ? 'animate-hero-progress-paused' : ''
+          }`;
+        } else if (i < activeIdx) {
+          bar.className = 'h-full w-full rounded-full bg-teal-700/45';
+        } else {
+          bar.className = 'h-full w-0 rounded-full';
+        }
+      });
+    };
+
+    const showSlide = (idx) => {
+      const nextIdx = ((idx % slides.length) + slides.length) % slides.length;
+      ensureImg(nextIdx);
+      imgCache.forEach((img, i) => {
+        if (i === nextIdx) {
+          img.classList.remove('opacity-0', 'scale-[1.07]', 'z-0', 'pointer-events-none');
+          img.classList.add('opacity-100', 'scale-[1.02]', 'z-10');
+        } else {
+          img.classList.remove('opacity-100', 'scale-[1.02]', 'z-10');
+          img.classList.add('opacity-0', 'scale-[1.07]', 'z-0', 'pointer-events-none');
+        }
+      });
+      activeIdx = nextIdx;
+      const slide = slides[activeIdx];
+      if (titleEl) titleEl.textContent = slide.title;
+      if (captionEl) captionEl.textContent = slide.caption;
+      if (linkEl) {
+        linkEl.setAttribute('href', slide.serviceLink);
+        linkEl.setAttribute('aria-label', `Explore ${slide.title}`);
+      }
+      syncBars();
+      scheduleNext();
+    };
+
+    const scheduleNext = () => {
+      clearTimeout(preloadTimer);
+      clearTimeout(advanceTimer);
+      if (isPaused) return;
+      preloadTimer = setTimeout(() => ensureImg((activeIdx + 1) % slides.length), DURATION - 1800);
+      advanceTimer = setTimeout(() => showSlide(activeIdx + 1), DURATION);
+    };
+
+    prevBtn?.addEventListener('click', () => showSlide(activeIdx - 1));
+    nextBtn?.addEventListener('click', () => showSlide(activeIdx + 1));
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => showSlide(Number(dot.dataset.heroDot || 0)));
+    });
+
+    if (portal && tiltEl) {
+      portal.addEventListener('pointerenter', () => {
+        isPaused = true;
+        clearTimeout(preloadTimer);
+        clearTimeout(advanceTimer);
+        const activeBar = bars[activeIdx];
+        activeBar?.classList.add('animate-hero-progress-paused');
+      });
+      portal.addEventListener('pointermove', (e) => {
+        const rect = portal.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (-(py - 0.5) * 4).toFixed(2);
+        const ry = ((px - 0.5) * 5).toFixed(2);
+        tiltEl.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        if (sheenEl) {
+          sheenEl.style.background = `radial-gradient(circle at ${Math.round(px * 100)}% ${Math.round(py * 100)}%, rgba(255,255,255,0.14), transparent 55%)`;
+        }
+      });
+      portal.addEventListener('pointerleave', () => {
+        tiltEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        if (sheenEl) {
+          sheenEl.style.background = 'radial-gradient(circle at 50% 35%, rgba(255,255,255,0.14), transparent 55%)';
+        }
+        isPaused = false;
+        const activeBar = bars[activeIdx];
+        activeBar?.classList.remove('animate-hero-progress-paused');
+        scheduleNext();
+      });
+    }
+
+    scheduleNext();
+
+    // Desktop-only subtle scroll parallax (dynamically imports GSAP only on >= 1024px)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && window.innerWidth >= 1024) {
+      Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
+        .then(([gsapMod, stMod]) => {
+          const gsap = gsapMod.default || gsapMod;
+          const ScrollTrigger = stMod.ScrollTrigger || stMod.default?.ScrollTrigger || stMod.default;
+          gsap.registerPlugin(ScrollTrigger);
+          if (portal) {
+            gsap.to(portal, {
+              y: -22,
+              ease: 'none',
+              scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.65 },
+            });
+          }
+          if (ghostEl) {
+            gsap.to(ghostEl, {
+              xPercent: -6,
+              ease: 'none',
+              scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.8 },
+            });
+          }
+        })
+        .catch(() => {});
+    }
+  })();
+</script>

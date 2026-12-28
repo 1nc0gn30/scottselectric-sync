@@ -268,10 +268,11 @@ export default function CoastalIntroDirector() {
         ) : (
           <div className="flex flex-col items-center space-y-3 animate-intro-beat">
             <img
-              src="/assets/images/scotts_electric_logo_transparent.png"
+              src="/assets/images/optimized/scotts_electric_logo_120.webp"
               alt="Scott's Electric Hampton Roads Master Electrician Emblem"
-              width="80"
+              width="73"
               height="80"
+              decoding="async"
               className="h-20 w-auto object-contain drop-shadow-[0_12px_28px_rgba(251,191,36,0.35)]"
             />
             <div className="font-heading text-4xl lg:text-6xl font-extrabold tracking-tight text-white">

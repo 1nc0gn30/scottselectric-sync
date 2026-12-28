@@ -2,23 +2,70 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
-@property --beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
 }
 
-@property --ink-wipe {
-  syntax: '<percentage>';
-  initial-value: 100%;
-  inherits: false;
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Helvetica Neue');
+  size-adjust: 119.3%;
+  ascent-override: 87.01%;
+  descent-override: 18.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia'), local('DejaVu Serif'), local('Liberation Serif'), local('Times New Roman');
+  size-adjust: 89.17%;
+  ascent-override: 111.03%;
+  descent-override: 34.77%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }
 
 @layer base {
   html {
     background-color: #0A1929;
     color: #F8FAFC;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
   }
 
   body {
@@ -27,44 +74,37 @@
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.025em;
   }
 }
 
 .font-editorial {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
 
 /* ==========================================================================
-   Next-Level Kinetic Outline-Stroke -> Liquid Ink Typography & SVG Pen Draws
+   Kinetic Coastal Display Typography & GPU-Composited Flourishes
    ========================================================================== */
-@keyframes heroInkSweep {
-  0% {
-    --ink-wipe: 0%;
-  }
-  100% {
-    --ink-wipe: 100%;
-  }
-}
-
-@keyframes penStrokeDraw {
+@keyframes penRevealScale {
   from {
-    stroke-dashoffset: 1;
+    transform: scaleX(0);
+    opacity: 0.25;
   }
   to {
-    stroke-dashoffset: 0;
+    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
-/* Dark-on-Sand Kinetic Stroke-to-Ink Display Accent */
+/* Dark-on-Sand Liquid-Ink Display Accent */
 .kinetic-stroke-teal {
   position: relative;
   display: inline-block;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
   font-style: italic;
   font-weight: 400;
   padding-right: 0.06em;
@@ -72,9 +112,8 @@
   background-image: linear-gradient(
     102deg,
     #0F766E 0%,
-    #0D9488 calc(var(--ink-wipe) - 6%),
-    #D97706 calc(var(--ink-wipe) - 1%),
-    transparent calc(var(--ink-wipe) + 2%)
+    #0D9488 94%,
+    #D97706 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -82,15 +121,14 @@
 }
 
 .kinetic-stroke-hero {
-  --ink-wipe: 0%;
-  animation: heroInkSweep 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+  /* Crisp immediate liquid-ink fill on first paint (zero non-composited repaint) */
 }
 
-/* Light-on-Navy Kinetic Gold Stroke-to-Ink Display Accent */
+/* Light-on-Navy Kinetic Gold Display Accent */
 .kinetic-stroke-gold {
   position: relative;
   display: inline-block;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
   font-style: italic;
   font-weight: 400;
   padding-right: 0.06em;
@@ -98,9 +136,8 @@
   background-image: linear-gradient(
     102deg,
     #FDE68A 0%,
-    #FBBF24 calc(var(--ink-wipe) - 6%),
-    #2DD4BF calc(var(--ink-wipe) - 1%),
-    transparent calc(var(--ink-wipe) + 2%)
+    #FBBF24 94%,
+    #2DD4BF 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -113,10 +150,9 @@
   color: transparent;
 }
 
-.pen-underline-hero {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: penStrokeDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+.pen-underline-svg {
+  transform-origin: left center;
+  animation: penRevealScale 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @keyframes modalBackdropIn {
@@ -189,9 +225,9 @@
 
 /* Header & Cards */
 .glass-nav {
-  background: rgba(8, 21, 35, 0.92);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background: rgba(8, 21, 35, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(45, 212, 191, 0.16);
   box-shadow: 0 10px 30px -15px rgba(4, 12, 22, 0.65);
 }
@@ -266,13 +302,7 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Conic Border Beam for Primary Phone CTA */
-@keyframes spinBeam {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-
+/* Crisp Coastal Hairline Accent Ring for Primary Phone CTA (Zero Main-Thread Repaint) */
 .cta-phone-beam {
   position: relative;
   isolation: isolate;
@@ -281,16 +311,21 @@
 .cta-phone-beam::before {
   content: '';
   position: absolute;
-  inset: -2px;
+  inset: -1.5px;
   border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(from var(--beam-angle), transparent 52%, #2DD4BF 74%, #FBBF24 90%, #F59E0B 100%);
+  padding: 1.5px;
+  background: linear-gradient(120deg, rgba(45, 212, 191, 0.65), rgba(251, 191, 36, 0.9), rgba(245, 158, 11, 0.75));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: spinBeam 4s linear infinite;
+  opacity: 0.82;
+  transition: opacity 220ms ease;
   pointer-events: none;
   z-index: -1;
+}
+
+.cta-phone-beam:hover::before {
+  opacity: 1;
 }
 
 /* Gentle Coastal Wave Drift */
@@ -322,6 +357,19 @@
   scrollbar-width: none;
 }
 
+/* Below-the-fold rendering containment (skips offscreen style/layout until scrolled near) */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (max-width: 1023px) {
+  .cv-auto-mobile {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1200px;
+  }
+}
+
 /* Accessibility Skip Link */
 .skip-to-content {
   position: absolute;
@@ -350,18 +398,8 @@
   .hf-cam-push-in,
   .animate-tide,
   .animate-hero-progress,
-  .kinetic-stroke-hero,
-  .pen-underline-hero,
-  .cta-phone-beam::before {
+  .pen-underline-svg {
     animation: none !important;
     transform: none !important;
-  }
-  .kinetic-stroke-hero,
-  .kinetic-stroke-teal,
-  .kinetic-stroke-gold {
-    --ink-wipe: 100% !important;
-  }
-  .pen-underline-hero {
-    stroke-dashoffset: 0 !important;
   }
 }
